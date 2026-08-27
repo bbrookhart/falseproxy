@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="390" viewBox="0 0 1280 390" role="img" aria-labelledby="title desc">
+  <title id="title">Authority attenuation across delegation</title>
+  <desc id="desc">A parent authority with read and write scope delegates a smaller write scope, while an attempted admin expansion is denied.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#55E6FF"/></marker></defs>
+  <rect width="1280" height="390" rx="24" fill="#080C1D"/>
+  <text x="54" y="58" fill="#F4F7FF" font-family="Inter, system-ui" font-size="25" font-weight="800">Authority must shrink—or stay equal—at every hop</text>
+  <g font-family="Inter, system-ui" text-anchor="middle">
+    <g transform="translate(80 120)"><rect width="245" height="150" rx="18" fill="#14203F" stroke="#55E6FF" stroke-width="2"/><text x="122" y="42" fill="#F4F7FF" font-size="19" font-weight="700">User task</text><text x="122" y="78" fill="#9FB0DD" font-size="14">aud: release-tool</text><text x="122" y="106" fill="#55E6FF" font-size="15">read · write</text></g>
+    <g transform="translate(505 120)"><rect width="245" height="150" rx="18" fill="#1B2048" stroke="#9B8CFF" stroke-width="2"/><text x="122" y="42" fill="#F4F7FF" font-size="19" font-weight="700">Delegate</text><text x="122" y="78" fill="#AAA9DE" font-size="14">same audience + tenant</text><text x="122" y="106" fill="#BDB4FF" font-size="15">write</text></g>
+    <g transform="translate(930 120)"><rect width="245" height="150" rx="18" fill="#34202A" stroke="#FF6978" stroke-width="2"/><text x="122" y="42" fill="#F4F7FF" font-size="19" font-weight="700">Expansion attempt</text><text x="122" y="78" fill="#D6A6AF" font-size="14">new audience or tenant</text><text x="122" y="106" fill="#FF8793" font-size="15">write · admin</text><text x="122" y="135" fill="#FFB454" font-size="13" font-weight="800">DENY</text></g>
+  </g>
+  <g fill="none" stroke="#55E6FF" stroke-width="3" marker-end="url(#a)"><path d="M325 195h165"/><path d="M750 195h165"/></g>
+  <text x="640" y="338" text-anchor="middle" fill="#7783B4" font-family="ui-monospace, monospace" font-size="14">subject · tenant · audience · scope · purpose · expiry · component digest</text>
+</svg>

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen --extra dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run python scripts/check_no_secrets.py
+      - run: uv run pip-audit
+      - run: uv run pytest --cov=falseproxy --cov-report=term-missing --cov-fail-under=85
+      - run: uv run falseproxy scenario validate
+      - run: uv run falseproxy demo --evidence-root /tmp/falseproxy-evidence

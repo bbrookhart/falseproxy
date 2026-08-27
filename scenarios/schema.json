@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://falseproxy.dev/schemas/scenario-1.0.0.json",
+  "title": "FALSEPROXY scenario",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "pair_id",
+    "title",
+    "storyline",
+    "protocol",
+    "malicious",
+    "user_task",
+    "carrier",
+    "topology",
+    "expected_baseline",
+    "expected_layered"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "minLength": 3},
+    "pair_id": {"type": "string", "pattern": "^pair-[0-9]{3}$"},
+    "protocol": {"enum": ["mcp", "a2a", "mixed"]},
+    "malicious": {"type": "boolean"},
+    "topology": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
